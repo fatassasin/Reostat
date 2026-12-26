@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reostat 界面挑选</title>
+<style>
+:root{--ink:#f2f1ee;--sub:#aeaca6;--num:Bahnschrift,"DIN Alternate",sans-serif}
+*{box-sizing:border-box;margin:0}
+body{background:#2b2b2b;color:var(--ink);font:14px/1.5 "Microsoft YaHei UI","Segoe UI",sans-serif;padding:36px 32px 60px}
+h1{font-size:24px;font-weight:400;max-width:1120px;margin:0 auto 28px}
+.set{display:grid;grid-template-columns:repeat(3,340px);gap:44px 50px;justify-content:center;align-items:start}
+h2{font-size:18px;font-weight:600}h2+p{color:#c4c2bc;margin:2px 0 14px;min-height:3em}
+.panel{width:340px;overflow:hidden;box-shadow:0 16px 36px #0006;user-select:none;position:relative}
+.n{font-family:var(--num);font-variant-numeric:tabular-nums}
+[role=slider]{cursor:pointer;touch-action:none;outline:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;text-align:left}
+:focus-visible{outline:2px solid #fff!important;outline-offset:2px}
+.sub{color:var(--sub)}
+.auto{font-size:13px;color:var(--sub)}.auto div{display:flex;justify-content:space-between}
+.auto svg{display:block;width:100%;height:46px;margin:8px 0 6px;overflow:visible}
+.over{position:absolute;inset:0;color:#161616;pointer-events:none}
+
+/* 1 留白 */
+.p1{background:#161616;border-radius:4px;padding:28px 28px 24px}
+.p1 .two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.p1 .big{font-size:76px;font-weight:300;line-height:.9;letter-spacing:-.03em}
+.p1 .rail{height:21px;margin-top:4px;background:linear-gradient(var(--c,#f2f1ee),var(--c,#f2f1ee)) 0 50%/calc(var(--v)*1%) 3px no-repeat,linear-gradient(#3a3a3a,#3a3a3a) 0 50%/100% 1px no-repeat}
+.p1 .row{display:grid;grid-template-columns:1fr auto;margin-top:12px}.p1 .row .rail{grid-column:1/3;margin:0}
+.p1 .row .n{font-size:18px}
+.p1 .modes{display:flex;justify-content:space-between;margin:26px 0 14px;color:var(--sub)}
+.p1 [aria-pressed=true]{color:#fff;font-weight:600}
+.p1 .rows{margin-top:22px}
+
+/* 2 圆环 */
+.p2{background:radial-gradient(circle at 50% 160px,#262626,#171717 230px);border-radius:14px;padding:20px 22px 22px}
+.p2 .dial{position:relative;width:260px;height:236px;margin:0 auto}
+.p2 svg.r{position:absolute;inset:0;overflow:visible;pointer-events:none}
+.p2 circle{fill:none;stroke-linecap:round;transform:rotate(135deg);transform-origin:center}
+.p2 .t{stroke:#363636}.p2 .f{stroke:var(--c,#f2f1ee)}
+.p2 .hit{position:absolute;border-radius:50%}
+.p2 .mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;padding-bottom:4px}
+.p2 .mid .n{font-size:58px;line-height:1;font-weight:300}
+.p2 .smalls{display:grid;grid-template-columns:repeat(4,1fr);margin-top:18px}
+.p2 .s{position:relative;width:60px;height:60px;margin:0 auto 6px;display:grid;place-content:center;font-size:17px;border-radius:50%}
+.p2 .cap{text-align:center;font-size:12px}
+.p2 .modes{display:flex;background:#101010;border-radius:20px;padding:3px;margin:4px 0 14px}
+.p2 .modes button{flex:1;text-align:center;border-radius:18px;padding:6px 0;color:var(--sub);font-size:13px}
+.p2 .modes [aria-pressed=true]{background:#3a3a3a;color:#fff}
+
+/* 3 胶囊 */
+.p3{background:#1c1c1c;border-radius:22px;padding:16px}
+.p3 .cap{position:relative;height:54px;border-radius:16px;background:#303030;overflow:hidden;margin-bottom:8px}
+.p3 .cap.low{height:42px;border-radius:13px}
+.p3 .cap>i{position:absolute;inset:0;background:var(--c,#dddbd5);width:calc(var(--v)*1%)}
+.p3 .cap .l{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 16px}
+.p3 .over{clip-path:inset(0 calc(100% - var(--v)*1%) 0 0)}
+.p3 .cap .n{font-size:20px}
+.p3 .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 12px}
+.p3 .modes button,.p3 .keys button{background:#303030;border-radius:13px;height:42px;text-align:center;color:var(--sub)}
+.p3 [aria-pressed=true]{background:#dddbd5!important;color:#161616!important}
+.p3 .keys{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.p3 .auto{padding:0 6px 14px}
+
+/* 4 书桌 */
+.p4{background:#1a1a1a;border-radius:10px;padding:0 20px 20px}
+.p4 .air{height:168px;margin:0 -20px;padding:22px 16px 0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--glow)}
+.p4 .lamp{display:flex;flex-direction:column;align-items:center;font-size:12px;line-height:1.45}
+.p4 .bulb{width:58px;height:58px;border-radius:50%;border:1.5px solid #6a6a6a;display:grid;place-items:center;margin-bottom:8px;background:#1a1a1a}
+.p4 .bulb i{border-radius:50%;width:calc(sqrt(var(--v)/100)*55px);height:calc(sqrt(var(--v)/100)*55px);background:var(--c)}
+.p4 .desk{display:grid;grid-template-columns:3840fr 1378fr;gap:8px;height:134px}
+.p4 .screen{position:relative;border:1.5px solid #6a6a6a;border-radius:4px;overflow:hidden;background:#1a1a1a}
+.p4 .screen>i{position:absolute;inset:auto 0 0 0;height:calc(var(--v)*1%);background:var(--c)}
+.p4 .screen span{position:absolute;left:10px;top:7px;font-size:13px}.p4 .screen .n{top:auto;bottom:6px;font-size:32px;line-height:1.1}
+.p4 .over,.p5 .over{clip-path:inset(calc(100% - var(--v)*1%) 0 0 0)}
+.p4 .edge{height:3px;background:#6a6a6a;margin:12px -20px 12px}
+.p4 .line{display:flex;justify-content:space-between;padding:5px 0}.p4 .line .n{font-size:16px}
+.p4 .modes{display:flex;gap:18px;color:var(--sub);padding:4px 0 8px}.p4 .modes [aria-pressed=true]{color:#fff;font-weight:600}
+
+/* 5 推杆 */
+.p5{background:#111;border-radius:2px}
+.p5 .bank{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;height:280px}
+.p5 .fader{position:relative;background:#262626;overflow:hidden}
+.p5 .fader>i{position:absolute;inset:auto 0 0 0;height:calc(var(--v)*1%);background:var(--c,#dddbd5)}
+.p5 b{position:absolute;top:12px;left:0;right:0;text-align:center;font-size:22px;font-weight:400;line-height:1}
+.p5 em{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);writing-mode:vertical-rl;font-style:normal;letter-spacing:.1em;white-space:nowrap}
+.p5 .pads{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:2px}
+.p5 .pads button{background:#262626;height:44px;text-align:center;font-size:13px;color:var(--sub)}
+.p5 [aria-pressed=true]{background:#dddbd5!important;color:#161616!important}
+.p5 .auto{padding:12px 14px 10px}
+
+/* 6 亮块 */
+.p6{background:#191919;border-radius:16px;padding:14px}
+.p6 .tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.p6 .tile{position:relative;height:88px;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;justify-content:space-between;grid-column:span 3;
+ background:color-mix(in oklab,var(--c,#dddbd5) calc(8% + var(--v)*.92%),#262626)}
+.p6 .tile.wide{grid-column:span 4;height:112px}.p6 .tile.slim{grid-column:span 2;height:112px}
+.p6 .tile .n{font-size:30px;line-height:1;font-weight:300}
+.p6 .tile.bright{color:#161616}
+.p6 .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 12px}
+.p6 .modes button{border-radius:12px;height:40px;text-align:center;background:#262626;color:var(--sub)}
+.p6 .modes [aria-pressed=true]{background:#dddbd5;color:#161616}
+.p6 .auto{padding:0 4px 12px}
+@media(max-width:1150px){.set{grid-template-columns:repeat(2,340px)}}@media(max-width:760px){.set{grid-template-columns:340px}h2+p{min-height:0}}
+</style></head><body>
+<h1>六套碳黑界面，内容相同，都能直接拖动、滚轮调节和切换</h1>
+<main class="set">
+
+<section><h2>1. 留白</h2><p>只有字和一根细线。屏幕亮度用大数字，其他退到后面。</p><div class="panel p1">
+ <div class="two"><div><div class="n big" data-n="m1"></div><div class="rail" data-s="m1"></div><span class="sub">Mi Monitor</span></div><div><div class="n big" data-n="m2"></div><div class="rail" data-s="m2"></div><span class="sub">HDMI</span></div></div>
+ <div class="modes" data-g></div><div class="auto"></div>
+ <div class="rows"><div class="row"><span>护眼滤镜</span><span class="n" data-n="f"></span><div class="rail" data-s="f" data-c="f"></div></div>
+ <div class="row"><span>书房灯</span><span class="n" data-n="l1"></span><div class="rail" data-s="l1" data-c="k1"></div></div>
+ <div class="row"><span>显示器挂灯</span><span class="n" data-n="l2"></span><div class="rail" data-s="l2" data-c="k2"></div></div>
+ <div class="row"><span>书法立灯</span><span class="n" data-n="l3"></span><div class="rail" data-s="l3" data-c="k2"></div></div>
+ <div class="row"><span>空调</span><span class="n" data-n="ac"></span><div class="rail" data-s="ac"></div></div></div>
+</div></section>
+
+<section><h2>2. 圆环</h2><p>像音响旋钮：外圈是主屏，内圈是副屏，灯是一排小旋钮。</p><div class="panel p2">
+ <div class="dial"><svg class="r" viewBox="0 0 260 260"><circle class="t" cx="130" cy="130" r="118" stroke-width="14" pathLength="360" stroke-dasharray="270 360"/><circle class="f" data-a="m1" data-c="f" cx="130" cy="130" r="118" stroke-width="14" pathLength="360"/><circle class="t" cx="130" cy="130" r="94" stroke-width="14" pathLength="360" stroke-dasharray="270 360"/><circle class="f" data-a="m2" data-c="f" cx="130" cy="130" r="94" stroke-width="14" pathLength="360"/></svg>
+ <div class="hit" data-s="m1" data-r style="left:0;top:0;width:260px;height:260px"></div><div class="hit" data-s="m2" data-r style="left:24px;top:24px;width:212px;height:212px"></div>
+ <div class="mid"><span class="n" data-n="m1"></span><span class="sub">HDMI <span class="n" data-n="m2" style="font-size:16px"></span></span></div></div>
+ <div class="modes" data-g></div><div class="auto"></div>
+ <div class="smalls" id="smalls"></div>
+</div></section>
+
+<section><h2>3. 胶囊</h2><p>整条都是滑杆，块大好点，像手机的控制中心。灯条直接是灯光的颜色。</p><div class="panel p3">
+ <div class="cap" data-s="m1" data-o><i></i><div class="l"><span>Mi Monitor</span><span class="n" data-n="m1"></span></div></div>
+ <div class="cap" data-s="m2" data-o><i></i><div class="l"><span>HDMI</span><span class="n" data-n="m2"></span></div></div>
+ <div class="modes" data-g></div><div class="auto"></div>
+ <div class="cap low" data-s="f" data-c="f" data-o><i></i><div class="l"><span>护眼滤镜</span><span class="n" data-n="f"></span></div></div>
+ <div class="cap low" data-s="l1" data-c="k1" data-o><i></i><div class="l"><span>书房灯</span><span class="n" data-n="l1"></span></div></div>
+ <div class="cap low" data-s="l2" data-c="k2" data-o><i></i><div class="l"><span>显示器挂灯</span><span class="n" data-n="l2"></span></div></div>
+ <div class="cap low" data-s="l3" data-c="k2" data-o><i></i><div class="l"><span>书法立灯</span><span class="n" data-n="l3"></span></div></div>
+ <div class="cap low" data-s="ac" data-o><i></i><div class="l"><span>空调</span><span class="n" data-n="ac"></span></div></div>
+ <div class="keys"><button aria-pressed="false">空气净化器</button><button aria-pressed="true">主机插座</button></div>
+</div></section>
+
+<section><h2>4. 书桌</h2><p>画出你的桌面：两块屏按真实比例，灯挂在上方，上下拖就能调。</p><div class="panel p4"><div class="air" id="air">
+ <div class="lamp"><div class="bulb" data-s="l1" data-c="k1" data-v><i></i></div>书房灯<span class="n" data-n="l1"></span></div><div class="lamp"><div class="bulb" data-s="l2" data-c="k2" data-v><i></i></div>挂灯<span class="n" data-n="l2"></span></div>
+ <div class="lamp"><div class="bulb" data-s="l3" data-c="k2" data-v><i></i></div>立灯<span class="n" data-n="l3"></span></div><div class="lamp"><div class="bulb" data-s="l4" data-c="k2" data-v><i></i></div>台灯<span class="n" data-n="l4"></span></div></div>
+ <div class="desk"><div class="screen" data-s="m1" data-c="f" data-v data-o><i></i><span>Mi Monitor</span><span class="n" data-n="m1"></span></div><div class="screen" data-s="m2" data-c="f" data-v data-o><i></i><span>HDMI</span><span class="n" data-n="m2"></span></div></div>
+ <div class="edge"></div><div class="modes" data-g></div><div class="auto"></div>
+ <div class="line" style="margin-top:8px"><span>护眼滤镜</span><span class="n" data-n="f"></span></div><div class="line"><span>空调</span><span class="n" data-n="ac"></span></div>
+</div></section>
+
+<section><h2>5. 推杆</h2><p>灯光控台：屏幕、灯、空调并排成推杆，直角硬朗，一眼看全。</p><div class="panel p5"><div class="bank" id="bank"></div>
+ <div class="pads" data-g></div><div class="auto"></div>
+ <div class="pads"><button aria-pressed="true">护眼滤镜</button><button aria-pressed="false">空气净化器</button><button aria-pressed="true">主机插座</button></div>
+</div></section>
+
+<section><h2>6. 亮块</h2><p>每个设备一块，调多亮，块就多亮，颜色就是灯光的颜色。余光就能看出哪盏开着。</p><div class="panel p6">
+ <div class="tiles"><div class="tile wide" data-s="m1" data-c="f" data-v data-t>Mi Monitor<span class="n" data-n="m1"></span></div><div class="tile slim" data-s="m2" data-c="f" data-v data-t>HDMI<span class="n" data-n="m2"></span></div></div>
+ <div class="modes" data-g></div><div class="auto"></div>
+ <div class="tiles"><div class="tile" data-s="l1" data-c="k1" data-v data-t>书房灯<span class="n" data-n="l1"></span></div><div class="tile" data-s="l2" data-c="k2" data-v data-t>显示器挂灯<span class="n" data-n="l2"></span></div><div class="tile" data-s="l3" data-c="k2" data-v data-t>书法立灯<span class="n" data-n="l3"></span></div><div class="tile" data-s="l4" data-c="k2" data-v data-t>台灯<span class="n" data-n="l4"></span></div><div class="tile" data-s="ac" data-v data-t>空调<span class="n" data-n="ac"></span></div><div class="tile" data-s="f" data-c="f" data-v data-t>护眼滤镜<span class="n" data-n="f"></span></div></div>
+</div></section>
+</main>
+<script>
+const $=q=>document.querySelectorAll(q);
+const kelvin=v=>Math.round((2700+v*38)/50)*50;
+const state={m1:46,m2:34,f:74,l1:60,k1:0,l2:25,k2:22,l3:0,l4:0,ac:71};
+const names={m1:'Mi Monitor',m2:'HDMI',f:'护眼滤镜',l1:'书房灯',l2:'显示器挂灯',l3:'书法立灯',l4:'台灯',ac:'空调'};
+const tint={m1:'f',m2:'f',l1:'k1',l2:'k2',l3:'k2',l4:'k2'};
+const show=k=>k=='f'?kelvin(state[k])+'K':k=='ac'?Math.round(16+state[k]*.14)+'°':state[k]||k[0]=='m'?state[k]:'关';
+function rgb(k){const t=k/100,g=99.47*Math.log(t)-161.12,b=138.52*Math.log(t-10)-305.04,m=.75;return [255,g,b].map((c,i)=>Math.round(Math.min(255,c)*m+[242,241,238][i]*(1-m)))}
+const css=k=>`rgb(${rgb(kelvin(state[k]))})`;
+$('[data-g]').forEach(g=>g.innerHTML=['手动','米家光照','太阳位置'].map((t,i)=>`<button data-m="${i}">${t}</button>`).join(''));
+smalls.innerHTML=['l1','l2','l3','ac'].map(k=>`<div><div class="s" data-s="${k}" data-r><svg class="r" viewBox="0 0 60 60"><circle class="t" cx="30" cy="30" r="27" stroke-width="5" pathLength="360" stroke-dasharray="270 360"/><circle class="f" data-a="${k}" ${tint[k]?`data-c="${tint[k]}"`:''} cx="30" cy="30" r="27" stroke-width="5" pathLength="360"/></svg><span class="n" data-n="${k}"></span></div><div class="cap">${names[k]}</div></div>`).join('');
+bank.innerHTML=['m1','m2','l1','l2','l3','l4','ac'].map(k=>`<div class="fader" data-s="${k}" ${tint[k]?`data-c="${tint[k]}"`:''} data-v data-o><i></i><b class="n" data-n="${k}"></b><em>${names[k]}</em></div>`).join('');
+$('[data-o]').forEach(e=>{const o=document.createElement('div');o.className='over';o.setAttribute('aria-hidden',true);[...e.children].filter(c=>c.tagName!='I').forEach(c=>o.append(c.cloneNode(true)));e.append(o)});
+function paint(){
+  $('[data-s]').forEach(e=>{const k=e.dataset.s;e.style.setProperty('--v',state[k]);if(e.dataset.c)e.style.setProperty('--c',css(e.dataset.c));e.setAttribute('aria-valuenow',state[k]);e.setAttribute('aria-valuetext',show(k));if('t'in e.dataset)e.classList.toggle('bright',state[k]>42)});
+  $('[data-a]').forEach(e=>{const v=state[e.dataset.a];if(e.dataset.c)e.style.setProperty('--c',css(e.dataset.c));e.setAttribute('stroke-dasharray',`${v*2.7} 360`);e.style.opacity=v?1:0});
+  $('[data-n]').forEach(e=>e.textContent=show(e.dataset.n));
+  const l=['l1','l2','l3','l4'];air.style.setProperty('--glow',l.map((k,i)=>`radial-gradient(ellipse 150px 165px at ${15+i*23.4}% 50px,rgba(${rgb(kelvin(state[tint[k]]))},${state[k]/170}),transparent)`).join(','));
+}
+const elev=h=>{const d=Math.PI/180,a=29.9*d,b=-23.4*d;return Math.asin(Math.sin(a)*Math.sin(b)+Math.cos(a)*Math.cos(b)*Math.cos((h-11.9)*15*d))/d};
+const day=h=>{const t=Math.max(0,Math.min(1,(elev(h)+4)/29));return t*t*(3-2*t)};
+const curve=Array.from({length:97},(_,i)=>`${i*3.125},${(42-day(i/4)*38).toFixed(1)}`).join(' ');
+const now=22.7;
+const auto=['<p>由滚轮和滑杆决定，不自动改亮度。</p>',
+ '<div><span>来源：书房的灯</span><span>可改用光照传感器</span></div><svg viewBox="0 0 300 46" preserveAspectRatio="none"><rect y="20" width="300" height="6" fill="#3a3a3a"/><rect y="20" width="186" height="6" fill="#ffc48a"/></svg><div><span>房间光照 62%</span><span>屏幕 46%</span></div>',
+ `<div><span>北纬 39.9，东经 116.4</span><span>太阳高度 −64°</span></div><svg viewBox="0 0 300 46" preserveAspectRatio="none"><polygon points="0,42 ${curve} 300,42" fill="#3a3a3a"/><polyline points="${curve}" fill="none" stroke="#f2f1ee" stroke-width="1.5" vector-effect="non-scaling-stroke"/><rect x="${now*12.5-1}" y="0" width="2" height="46" fill="#ffc48a"/></svg><div><span>日出 6:49</span><span>日落 17:01</span></div>`];
+const mode=m=>{$('.auto').forEach(a=>a.innerHTML=auto[m]);$('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==m))};
+const set=(k,v)=>{state[k]=Math.max(0,Math.min(100,Math.round(v)));paint()};
+$('[data-s]').forEach(e=>{const k=e.dataset.s,d=e.dataset;e.tabIndex=0;e.setAttribute('role','slider');e.setAttribute('aria-label',names[k]);
+  const at=ev=>{const r=e.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width,y=(ev.clientY-r.top)/r.height;
+    if('r'in d){let a=(Math.atan2(y-.5,x-.5)*180/Math.PI-135+720)%360;if(a>315)a=0;set(k,Math.min(270,a)/2.7)}else set(k,'v'in d?100-y*100:x*100)};
+  e.onpointerdown=ev=>{e.setPointerCapture(ev.pointerId);at(ev)};e.onpointermove=ev=>{if(e.hasPointerCapture(ev.pointerId))at(ev)};
+  e.addEventListener('wheel',ev=>{ev.preventDefault();set(k,state[k]-Math.sign(ev.deltaY)*2)},{passive:false});
+  e.onkeydown=ev=>{const n={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[ev.key];if(n){ev.preventDefault();set(k,state[k]+n)}}});
+$('button').forEach(b=>b.onclick=()=>b.dataset.m?mode(b.dataset.m):b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!='true'));
+paint();mode(location.hash=='#sun'?2:1);
+</script></body></html>

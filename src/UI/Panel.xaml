@@ -1,0 +1,372 @@
+<Window x:Class="Reostat.UI.Panel" x:ClassModifier="internal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="clr-namespace:Reostat.UI"
+        Title="Reostat" Width="360" SizeToContent="Height"
+        WindowStyle="None" ResizeMode="NoResize" ShowInTaskbar="False" Topmost="True"
+        ShowActivated="False" WindowStartupLocation="Manual"
+        FontFamily="Segoe UI Variable Text, Segoe UI, Microsoft YaHei UI" FontSize="14"
+        Background="{DynamicResource PanelBack}" Foreground="{DynamicResource Text}"
+        UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+    <Window.Resources>
+        <FontFamily x:Key="FigureFont">Bahnschrift, Segoe UI, Microsoft YaHei UI</FontFamily>
+        <Style x:Key="Figure" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{StaticResource FigureFont}"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="LineHeight" Value="20"/>
+            <Setter Property="LineStackingStrategy" Value="BlockLineHeight"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="DockPanel.Dock" Value="Right"/>
+        </Style>
+        <Style x:Key="Name" TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Bottom"/>
+            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+        </Style>
+        <Style x:Key="Note" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Foreground" Value="{DynamicResource SubText}"/>
+            <Style.Triggers>
+                <Trigger Property="Text" Value="">
+                    <Setter Property="Visibility" Value="Collapsed"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <!-- Plain words as choices: the chosen one is bright and underlined -->
+        <ControlTemplate x:Key="WordFace" TargetType="ContentControl">
+            <Border x:Name="Face" Background="Transparent" BorderThickness="0,0,0,2" BorderBrush="Transparent" Padding="0,2,0,3">
+                <ContentPresenter/>
+            </Border>
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Foreground" Value="{DynamicResource Text}"/>
+                </Trigger>
+                <Trigger Property="IsKeyboardFocused" Value="True">
+                    <Setter TargetName="Face" Property="BorderBrush" Value="{DynamicResource SubText}"/>
+                </Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
+        <Style x:Key="Word" TargetType="RadioButton">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Margin" Value="0,0,20,0"/>
+            <Setter Property="Foreground" Value="{DynamicResource SubText}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Grid>
+                            <Border x:Name="Face" Background="Transparent" BorderThickness="0,0,0,2" BorderBrush="Transparent" Padding="0,2,0,3">
+                                <ContentPresenter/>
+                            </Border>
+                            <Ellipse x:Name="Force" Width="6" Height="6" Margin="0,3,-8,0" HorizontalAlignment="Right" VerticalAlignment="Top" Fill="{DynamicResource Now}" Visibility="Collapsed"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Foreground" Value="{DynamicResource Text}"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Face" Property="BorderBrush" Value="{DynamicResource SubText}"/>
+                            </Trigger>
+                            <Trigger Property="Tag" Value="InForce">
+                                <Setter TargetName="Force" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter Property="Foreground" Value="{DynamicResource Text}"/>
+                                <Setter TargetName="Face" Property="BorderBrush" Value="{DynamicResource Text}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="Quiet" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Foreground" Value="{DynamicResource SubText}"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Template" Value="{StaticResource WordFace}"/>
+        </Style>
+
+        <Style x:Key="MenuItem" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Foreground" Value="{DynamicResource Text}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Face" Background="Transparent" Padding="14,6">
+                            <ContentPresenter/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Face" Property="Background" Value="#2C2C2C"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Face" Property="Background" Value="#2C2C2C"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- A label, a bar and its figure on one line -->
+        <Style x:Key="RowLabel" TargetType="TextBlock">
+            <Setter Property="DockPanel.Dock" Value="Left"/>
+            <Setter Property="Width" Value="88"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+        </Style>
+        <Style x:Key="RowFigure" TargetType="TextBlock" BasedOn="{StaticResource Figure}">
+            <Setter Property="Width" Value="56"/>
+            <Setter Property="TextAlignment" Value="Right"/>
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource Text}"/>
+            <Setter Property="CaretBrush" Value="{DynamicResource Text}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource Outline}"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Setter Property="Padding" Value="0,3"/>
+            <Setter Property="FontFamily" Value="Bahnschrift, Segoe UI"/>
+            <Setter Property="FontSize" Value="15"/>
+        </Style>
+
+        <Style TargetType="ScrollBar">
+            <Setter Property="Width" Value="6"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ScrollBar">
+                        <Track x:Name="PART_Track" IsDirectionReversed="True">
+                            <Track.Thumb>
+                                <Thumb>
+                                    <Thumb.Template>
+                                        <ControlTemplate TargetType="Thumb">
+                                            <Border Background="Transparent">
+                                                <Border Width="2" HorizontalAlignment="Left" Background="{DynamicResource Outline}"/>
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Thumb.Template>
+                                </Thumb>
+                            </Track.Thumb>
+                        </Track>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="ScrollViewer">
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ScrollViewer">
+                        <!-- The bar lies over the margin, so its appearance never shifts the content. -->
+                        <Grid>
+                            <ScrollContentPresenter x:Name="PART_ScrollContentPresenter"/>
+                            <ScrollBar x:Name="PART_VerticalScrollBar" HorizontalAlignment="Right" Margin="0,4"
+                                       Maximum="{TemplateBinding ScrollableHeight}" ViewportSize="{TemplateBinding ViewportHeight}"
+                                       Value="{Binding VerticalOffset, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                       Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <ScrollViewer x:Name="Scroller" VerticalScrollBarVisibility="Auto">
+        <Grid>
+            <StackPanel x:Name="DeskPage">
+                <ui:LampRow x:Name="Lamps" MouseWheel="OnLampsWheel"/>
+                <TextBlock x:Name="LampNote" Style="{StaticResource Note}" Margin="20,16,20,0"/>
+                <ui:ScreenLayout x:Name="Screens" Margin="20,6,20,0" PreviewMouseWheel="OnScreenWheel"/>
+                <TextBlock x:Name="Empty" Margin="20,20,20,0" TextWrapping="Wrap" Foreground="{DynamicResource SubText}"
+                           Text="当前没有接入实体显示器。接回后会自动出现在这里。"/>
+                <Rectangle x:Name="DeskEdge" Height="3" Margin="0,12,0,12" Fill="{DynamicResource Outline}"/>
+                <TextBlock x:Name="StatusNote" Style="{StaticResource Note}" Margin="20,0,20,10" Foreground="{DynamicResource Text}"/>
+
+                <TextBlock x:Name="PeekNote" Style="{StaticResource Note}" FontSize="14" Foreground="{DynamicResource Text}" Margin="20,0,20,14"/>
+
+                <StackPanel x:Name="Below" Margin="20,0,20,14">
+                    <DockPanel>
+                        <RadioButton x:Name="SettingsTab" DockPanel.Dock="Right" Style="{StaticResource Word}" Margin="0" Content="设置" GroupName="Tab" Click="OnTabClick"/>
+                        <StackPanel Orientation="Horizontal">
+                            <RadioButton x:Name="ModeManual" Style="{StaticResource Word}" Content="手动" GroupName="Tab" Click="OnTabClick"/>
+                            <RadioButton x:Name="ModeHome" Style="{StaticResource Word}" Content="米家光照" GroupName="Tab" Click="OnTabClick"/>
+                            <RadioButton x:Name="ModeSun" Style="{StaticResource Word}" Content="太阳位置" GroupName="Tab" Click="OnTabClick"/>
+                        </StackPanel>
+                    </DockPanel>
+
+                    <DockPanel x:Name="ForceRow" Margin="0,10,0,0">
+                        <ui:Dot x:Name="ForceSwitch" DockPanel.Dock="Right" Click="OnForceClick"/>
+                        <TextBlock x:Name="ForceText" VerticalAlignment="Center"/>
+                    </DockPanel>
+
+                    <StackPanel x:Name="AutoBody" Margin="0,10,0,0">
+                        <DockPanel>
+                            <TextBlock x:Name="AutoRight" Style="{StaticResource Note}" DockPanel.Dock="Right" VerticalAlignment="Center"/>
+                            <Button x:Name="SourceButton" Style="{StaticResource Quiet}" FontSize="14" Foreground="{DynamicResource Text}" HorizontalAlignment="Left" Click="OnSourceClick"/>
+                        </DockPanel>
+                        <StackPanel x:Name="PlaceBody" Margin="0,8,0,4" Visibility="Collapsed">
+                            <TextBlock Style="{StaticResource Note}" Text="纬度, 经度"/>
+                            <TextBox x:Name="PlaceBox" LostKeyboardFocus="OnPlaceEntered" KeyDown="OnPlaceKey" AutomationProperties.Name="纬度和经度"/>
+                            <TextBlock x:Name="PlaceNote" Style="{StaticResource Note}" Margin="0,4,0,0"/>
+                        </StackPanel>
+                        <DockPanel Margin="0,12,0,0">
+                            <StackPanel x:Name="LineWords" DockPanel.Dock="Right" Orientation="Horizontal" Margin="0,0,-20,0"/>
+                            <TextBlock Text="亮度" VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <ui:CurveEditor x:Name="Levels" Height="142" Margin="0,4,0,0" AutomationProperties.Name="亮度曲线"/>
+                        <DockPanel Margin="0,12,0,0">
+                            <TextBlock x:Name="KelvinNow" Style="{StaticResource Note}" DockPanel.Dock="Right" VerticalAlignment="Center"/>
+                            <TextBlock Text="色温" VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <ui:CurveEditor x:Name="Kelvins" Height="108" Margin="0,4,0,0" AutomationProperties.Name="色温曲线"/>
+                        <TextBlock x:Name="AutoNote" Style="{StaticResource Note}" Margin="0,8,0,0"/>
+                        <DockPanel x:Name="OffsetRow" Margin="0,8,0,0">
+                            <Button DockPanel.Dock="Right" Style="{StaticResource Quiet}" Content="清除" Margin="16,0,0,0" ToolTip="回到曲线给出的亮度" Click="OnResetClick"/>
+                            <Button x:Name="KeepButton" DockPanel.Dock="Right" Style="{StaticResource Quiet}" Content="写进曲线" ToolTip="把现在这个光照下的亮度记进曲线" Click="OnKeepClick"/>
+                            <TextBlock x:Name="OffsetText" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                        </DockPanel>
+                        <StackPanel x:Name="DayBody" Margin="0,12,0,0">
+                            <ui:LightGraph x:Name="Graph" Height="40" Margin="0,0,0,6"/>
+                            <DockPanel LastChildFill="False">
+                                <TextBlock x:Name="GraphLeft" Style="{StaticResource Note}"/>
+                                <TextBlock x:Name="GraphRight" Style="{StaticResource Note}" DockPanel.Dock="Right"/>
+                            </DockPanel>
+                        </StackPanel>
+                        <StackPanel x:Name="LampBody" Margin="0,12,0,0">
+                            <TextBlock Style="{StaticResource Note}" Text="计入房间光照的灯"/>
+                            <StackPanel x:Name="LampRows"/>
+                            <DockPanel Margin="0,4,0,0">
+                                <ui:Dot x:Name="Daylight" DockPanel.Dock="Right" Click="OnDaylightClick" AutomationProperties.Name="白天计入日光"/>
+                                <TextBlock Text="白天计入日光" VerticalAlignment="Center" ToolTip="按太阳位置估算。窗帘常关的房间可以关掉。"/>
+                            </DockPanel>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <DockPanel x:Name="KelvinRow" Margin="0,12,0,0" MinHeight="24">
+                        <TextBlock Style="{StaticResource RowLabel}" Text="色温"/>
+                        <TextBlock x:Name="KelvinText" Style="{StaticResource RowFigure}"/>
+                        <ui:Bar x:Name="KelvinBar" Minimum="2700" Maximum="6500" TickFrequency="50" SmallChange="50" LargeChange="250"
+                                ValueChanged="OnKelvinBar" AutomationProperties.Name="滤镜色温"/>
+                    </DockPanel>
+                    <DockPanel x:Name="DimRow" Margin="0,8,0,0" MinHeight="24">
+                        <TextBlock x:Name="DimLabel" Style="{StaticResource RowLabel}" Text="滤镜亮度"/>
+                        <TextBlock x:Name="DimText" Style="{StaticResource RowFigure}"/>
+                        <ui:Bar x:Name="DimBar" Minimum="30" ValueChanged="OnDimBar" AutomationProperties.Name="滤镜亮度"/>
+                    </DockPanel>
+                    <TextBlock x:Name="FilterNote" Style="{StaticResource Note}" Margin="0,6,0,0"/>
+
+                    <ItemsControl x:Name="Contrasts" Focusable="False" Margin="0,16,0,0">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Margin="0,0,0,8">
+                                    <DockPanel Margin="0,0,0,4">
+                                        <TextBlock Style="{StaticResource Figure}" Text="{Binding ContrastText}"/>
+                                        <TextBlock TextTrimming="CharacterEllipsis"><Run Text="{Binding Name, Mode=OneWay}"/><Run Text=" 对比度"/></TextBlock>
+                                    </DockPanel>
+                                    <ui:Bar Minimum="10" Value="{Binding ContrastValue, Mode=TwoWay}" IsEnabled="{Binding HasContrast}"
+                                            AutomationProperties.Name="{Binding Name, StringFormat={}{0} 对比度}"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <StackPanel x:Name="SettingsBody" Margin="0,10,0,0">
+                        <DockPanel Margin="0,4,0,0">
+                            <ui:Dot x:Name="FilterSwitch" DockPanel.Dock="Right" Click="OnFilterClick" AutomationProperties.Name="护眼滤镜"/>
+                            <TextBlock x:Name="FilterState" Style="{StaticResource Figure}"/>
+                            <TextBlock Text="护眼滤镜" VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <DockPanel Margin="0,4,0,0">
+                            <ui:Dot x:Name="DeepSwitch" DockPanel.Dock="Right" Click="OnDeepClick" AutomationProperties.Name="允许负数亮度"/>
+                            <TextBlock Text="允许负数亮度，−100 为全黑" VerticalAlignment="Center" ToolTip="背光到 0 以后，用覆盖层继续压暗画面"/>
+                        </DockPanel>
+                        <DockPanel x:Name="LinkRow" Margin="0,4,0,0">
+                            <ui:Dot x:Name="Link" DockPanel.Dock="Right" Click="OnLinkClick" AutomationProperties.Name="所有屏幕一起调"/>
+                            <TextBlock Text="所有屏幕一起调" VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <StackPanel x:Name="KeyRows" Margin="0,8,0,0"/>
+                        <TextBlock x:Name="KeysNote" Style="{StaticResource Note}" Margin="0,6,0,0"/>
+                        <TextBlock x:Name="Virtual" Style="{StaticResource Note}" Margin="0,8,0,0"/>
+                        <DockPanel Margin="0,12,0,0">
+                            <Button DockPanel.Dock="Right" Style="{StaticResource Quiet}" Content="全部米家设备" Click="OnDevicesClick"/>
+                            <Button Style="{StaticResource Quiet}" HorizontalAlignment="Left" Content="编辑米家栏" Click="OnPickClick"/>
+                        </DockPanel>
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel x:Name="DevicesPage" Margin="20,14,20,4" Visibility="Collapsed">
+                <DockPanel>
+                    <Button x:Name="RoomButton" DockPanel.Dock="Right" Style="{StaticResource Quiet}" Click="OnRoomClick"/>
+                    <Button Style="{StaticResource Quiet}" HorizontalAlignment="Left" Content="返回书桌" Click="OnDeskClick"/>
+                </DockPanel>
+                <TextBlock x:Name="HomeNote" Style="{StaticResource Note}" Margin="0,10,0,0"/>
+                <ItemsControl x:Name="Cards" Focusable="False" Margin="0,12,0,0">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Margin="0,0,0,16">
+                                <DockPanel MinHeight="28">
+                                    <ui:Dot DockPanel.Dock="Right" IsChecked="{Binding Power.On, Mode=OneWay}" Click="OnPowerClick" AutomationProperties.Name="{Binding Name}">
+                                        <ui:Dot.Style>
+                                            <Style TargetType="ui:Dot">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding HasPower}" Value="False">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </ui:Dot.Style>
+                                    </ui:Dot>
+                                    <TextBlock Style="{StaticResource Note}" DockPanel.Dock="Right" Text="{Binding Note}" VerticalAlignment="Center" Margin="12,0,0,0"/>
+                                    <TextBlock Text="{Binding Name}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                </DockPanel>
+                                <ItemsControl ItemsSource="{Binding Ranges}" Focusable="False">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <DockPanel Margin="0,3,0,3">
+                                                <TextBlock Text="{Binding Label}" FontSize="13" Width="40" VerticalAlignment="Center" Foreground="{DynamicResource SubText}"/>
+                                                <TextBlock Style="{StaticResource Figure}" Width="58" TextAlignment="Right" Text="{Binding Text}"/>
+                                                <ui:Bar Minimum="{Binding Spec.Min}" Maximum="{Binding Spec.Max}" TickFrequency="{Binding Spec.Step}"
+                                                        Value="{Binding SliderValue, Mode=TwoWay}" IsEnabled="{Binding Known}" Tone="{Binding Tone}" Lit="{Binding Lit}"
+                                                        AutomationProperties.Name="{Binding Label}"/>
+                                            </DockPanel>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <ItemsControl ItemsSource="{Binding Choices}" Focusable="False">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <DockPanel Margin="0,4,0,0">
+                                                <TextBlock Text="{Binding Label}" FontSize="13" Width="40" Margin="0,3,0,0" Foreground="{DynamicResource SubText}"/>
+                                                <ItemsControl ItemsSource="{Binding Options}" Focusable="False">
+                                                    <ItemsControl.ItemsPanel>
+                                                        <ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate>
+                                                    </ItemsControl.ItemsPanel>
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <RadioButton Style="{StaticResource Word}" Margin="0,0,16,0" FontSize="13" Content="{Binding Text}"
+                                                                         IsChecked="{Binding Chosen, Mode=OneWay}" Click="OnChoiceClick"/>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+                                            </DockPanel>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+
+            <StackPanel x:Name="PickPage" Margin="20,14,20,14" Visibility="Collapsed">
+                <Button Style="{StaticResource Quiet}" HorizontalAlignment="Left" Content="返回书桌" Click="OnDeskClick"/>
+                <TextBlock Style="{StaticResource Note}" Margin="0,10,0,0" Text="打开的设备显示在最顶部的米家栏，按打开的先后排列。超过四个时，在名称上滚动滚轮，或用横向滚轮左右翻看。"/>
+                <StackPanel x:Name="PickRows"/>
+            </StackPanel>
+            <ui:Dropdown x:Name="Menu"/>
+        </Grid>
+    </ScrollViewer>
+</Window>

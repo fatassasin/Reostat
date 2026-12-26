@@ -1,0 +1,4 @@
+# The built program with its settings and log: location and Mi Home device ids
+/app/
+bin/
+obj/
